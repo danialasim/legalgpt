@@ -1,0 +1,270 @@
+{
+  "groq_interface": {
+    "status": "SUCCESS",
+    "availability": true,
+    "scores": {
+      "Tort Law": {
+        "completeness": 1.0,
+        "accuracy": 0.8666666666666667,
+        "coverage": 0.6666666666666666,
+        "legal_terminology": 1.0,
+        "structure": 1.0
+      },
+      "Contract Law": {
+        "completeness": 1.0,
+        "accuracy": 0.8999999999999999,
+        "coverage": 1.0,
+        "legal_terminology": 0.6666666666666666,
+        "structure": 1.0
+      },
+      "Criminal Law": {
+        "completeness": 1.0,
+        "accuracy": 1.0,
+        "coverage": 1.0,
+        "legal_terminology": 1.0,
+        "structure": 1.0
+      },
+      "Constitutional Law": {
+        "completeness": 1.0,
+        "accuracy": 1.0,
+        "coverage": 1.0,
+        "legal_terminology": 1.0,
+        "structure": 1.0
+      },
+      "Estate Law": {
+        "completeness": 1.0,
+        "accuracy": 0.8,
+        "coverage": 0.75,
+        "legal_terminology": 0.6666666666666666,
+        "structure": 1.0
+      }
+    },
+    "response_times": [
+      1.9313809871673584,
+      0.8541049957275391,
+      0.8656351566314697,
+      0.7889952659606934,
+      1.510512113571167,
+      1.0016279220581055
+    ],
+    "responses": {
+      "What are the elements of negligence in tort law?": {
+        "answer": "In tort law, negligence is a common cause of action that involves a breach of duty owed to another person, resulting in harm or injury. The elements of negligence are well-established and have been re...",
+        "processing_time": 1.9313809871673584,
+        "quality": {
+          "completeness": 1.0,
+          "accuracy": 1.0,
+          "coverage": 1.0,
+          "legal_terminology": 1.0,
+          "structure": 1.0
+        }
+      },
+      "What are the essential elements for contract formation?": {
+        "answer": "The essential elements for contract formation are well-established in the law of contracts. These elements are commonly referred to as the \"requirements for a valid contract.\" They are:\n\n1. **Offer**:...",
+        "processing_time": 0.8541049957275391,
+        "quality": {
+          "completeness": 1.0,
+          "accuracy": 0.8999999999999999,
+          "coverage": 1.0,
+          "legal_terminology": 0.6666666666666666,
+          "structure": 1.0
+        }
+      },
+      "When must Miranda warnings be given?": {
+        "answer": "Miranda warnings are a crucial aspect of the Fifth Amendment to the United States Constitution, which protects individuals from self-incrimination. According to the landmark case of Miranda v. Arizona...",
+        "processing_time": 0.8656351566314697,
+        "quality": {
+          "completeness": 1.0,
+          "accuracy": 1.0,
+          "coverage": 1.0,
+          "legal_terminology": 1.0,
+          "structure": 1.0
+        }
+      },
+      "What does the Fourth Amendment protect against?": {
+        "answer": "The Fourth Amendment to the United States Constitution protects against unreasonable searches and seizures. It states:\n\n\"The right of the people to be secure in their persons, houses, papers, and effe...",
+        "processing_time": 0.7889952659606934,
+        "quality": {
+          "completeness": 1.0,
+          "accuracy": 1.0,
+          "coverage": 1.0,
+          "legal_terminology": 1.0,
+          "structure": 1.0
+        }
+      },
+      "What is the doctrine of proximate cause?": {
+        "answer": "The doctrine of proximate cause, also known as the \"but for\" test or cause-in-fact, is a fundamental concept in tort law that determines whether a defendant's actions or omissions directly caused the ...",
+        "processing_time": 1.510512113571167,
+        "quality": {
+          "completeness": 1.0,
+          "accuracy": 0.8666666666666667,
+          "coverage": 0.6666666666666666,
+          "legal_terminology": 1.0,
+          "structure": 1.0
+        }
+      },
+      "What are the requirements for a valid will?": {
+        "answer": "A valid will, also known as a last will and testament, is a document that outlines how a person's assets and property will be distributed after their death. The requirements for a valid will vary by j...",
+        "processing_time": 1.0016279220581055,
+        "quality": {
+          "completeness": 1.0,
+          "accuracy": 0.8,
+          "coverage": 0.75,
+          "legal_terminology": 0.6666666666666666,
+          "structure": 1.0
+        }
+      }
+    }
+  },
+  "enhanced_mock": {
+    "status": "SUCCESS",
+    "availability": true,
+    "scores": {
+      "Tort Law": {
+        "completeness": 0.986,
+        "accuracy": 0.6,
+        "coverage": 0.0,
+        "legal_terminology": 1.0,
+        "structure": 1.0
+      },
+      "Contract Law": {
+        "completeness": 1.0,
+        "accuracy": 1.0,
+        "coverage": 1.0,
+        "legal_terminology": 1.0,
+        "structure": 1.0
+      },
+      "Criminal Law": {
+        "completeness": 1.0,
+        "accuracy": 1.0,
+        "coverage": 1.0,
+        "legal_terminology": 1.0,
+        "structure": 1.0
+      },
+      "Constitutional Law": {
+        "completeness": 1.0,
+        "accuracy": 1.0,
+        "coverage": 1.0,
+        "legal_terminology": 1.0,
+        "structure": 1.0
+      },
+      "Estate Law": {
+        "completeness": 0.986,
+        "accuracy": 0.6,
+        "coverage": 0.0,
+        "legal_terminology": 1.0,
+        "structure": 1.0
+      }
+    },
+    "response_times": [
+      2.47955322265625e-05,
+      1.4781951904296875e-05,
+      1.2874603271484375e-05,
+      1.1920928955078125e-05,
+      1.0967254638671875e-05,
+      1.1205673217773438e-05
+    ],
+    "responses": {
+      "What are the elements of negligence in tort law?": {
+        "answer": "**Elements of Negligence in Tort Law:**\n\nNegligence requires proof of four essential elements:\n\n1. **Duty of Care**: The defendant owed a legal duty to the plaintiff. This duty arises when there is a ...",
+        "processing_time": 2.47955322265625e-05,
+        "quality": {
+          "completeness": 1.0,
+          "accuracy": 1.0,
+          "coverage": 1.0,
+          "legal_terminology": 1.0,
+          "structure": 1.0
+        },
+        "sources_found": 2
+      },
+      "What are the essential elements for contract formation?": {
+        "answer": "**Essential Elements of Contract Formation:**\n\nA valid contract requires the following elements:\n\n1. **Offer**: A definite proposal to enter into a contract, communicated to the offeree.\n\n2. **Accepta...",
+        "processing_time": 1.4781951904296875e-05,
+        "quality": {
+          "completeness": 1.0,
+          "accuracy": 1.0,
+          "coverage": 1.0,
+          "legal_terminology": 1.0,
+          "structure": 1.0
+        },
+        "sources_found": 1
+      },
+      "When must Miranda warnings be given?": {
+        "answer": "**Miranda Warnings Requirements:**\n\nMiranda warnings must be given when **both** conditions are present:\n\n1. **Custody**: The suspect is in police custody or otherwise deprived of freedom of action in...",
+        "processing_time": 1.2874603271484375e-05,
+        "quality": {
+          "completeness": 1.0,
+          "accuracy": 1.0,
+          "coverage": 1.0,
+          "legal_terminology": 1.0,
+          "structure": 1.0
+        },
+        "sources_found": 1
+      },
+      "What does the Fourth Amendment protect against?": {
+        "answer": "**Fourth Amendment Protection:**\n\nThe Fourth Amendment protects against unreasonable searches and seizures by requiring:\n\n**General Rule:**\n- **Probable Cause**: Reasonable belief that evidence of cri...",
+        "processing_time": 1.1920928955078125e-05,
+        "quality": {
+          "completeness": 1.0,
+          "accuracy": 1.0,
+          "coverage": 1.0,
+          "legal_terminology": 1.0,
+          "structure": 1.0
+        },
+        "sources_found": 1
+      },
+      "What is the doctrine of proximate cause?": {
+        "answer": "This is a general legal research response. For specific legal questions, please consult with qualified legal professionals. \n\n**Legal Research Guidance:**\n- Identify relevant jurisdiction and applicab...",
+        "processing_time": 1.0967254638671875e-05,
+        "quality": {
+          "completeness": 0.986,
+          "accuracy": 0.6,
+          "coverage": 0.0,
+          "legal_terminology": 1.0,
+          "structure": 1.0
+        },
+        "sources_found": 1
+      },
+      "What are the requirements for a valid will?": {
+        "answer": "This is a general legal research response. For specific legal questions, please consult with qualified legal professionals. \n\n**Legal Research Guidance:**\n- Identify relevant jurisdiction and applicab...",
+        "processing_time": 1.1205673217773438e-05,
+        "quality": {
+          "completeness": 0.986,
+          "accuracy": 0.6,
+          "coverage": 0.0,
+          "legal_terminology": 1.0,
+          "structure": 1.0
+        },
+        "sources_found": 1
+      }
+    }
+  },
+  "comparison": {
+    "groq_overall": {
+      "overall": 0.9303333333333332,
+      "completeness": 1.0,
+      "accuracy": 0.9133333333333333,
+      "coverage": 0.8833333333333333,
+      "speed": 0.6137635310490926,
+      "avg_response_time": 1.1587094068527222
+    },
+    "mock_overall": {
+      "overall": 0.8143199999999999,
+      "completeness": 0.9944,
+      "accuracy": 0.84,
+      "coverage": 0.6,
+      "speed": 0.9999951918919882,
+      "avg_response_time": 1.4424324035644531e-05
+    },
+    "winner": {
+      "accuracy": "groq",
+      "speed": "mock",
+      "availability": "groq"
+    }
+  },
+  "metadata": {
+    "evaluation_date": "2025-09-09T19:49:06.624180",
+    "total_queries_tested": 6,
+    "evaluator_version": "1.0.0"
+  }
+}
