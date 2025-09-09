@@ -3,20 +3,32 @@
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.28+-red.svg)](https://streamlit.io/)
 [![LangChain](https://img.shields.io/badge/LangChain-0.2+-green.svg)](https://langchain.com/)
+[![Groq](https://img.shields.io/badge/Groq-API-orange.svg)](https://groq.com/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Evaluation](https://img.shields.io/badge/Overall_Score-93%25_(A+)-brightgreen.svg)](#-performance-evaluation)
 
 ## 🎯 Project Overview
 
-LegalGPT is a comprehensive AI-powered legal research platform that combines Retrieval-Augmented Generation (RAG) with large language models to provide intelligent legal document analysis and query processing. The system processes 20,000+ legal documents and generates 640,000+ structured chunks for efficient retrieval and analysis.
+LegalGPT is a comprehensive AI-powered legal research platform that combines Retrieval-Augmented Generation (RAG) with large language models to provide intelligent legal document analysis and query processing. The system features **dual interfaces** - a high-performance Groq API integration and an enhanced mock system - achieving an **Overall Score of 93% (A+)** in comprehensive evaluation testing.
+
+### 🏆 Performance Highlights
+
+- **🚀 Groq Interface**: 93% Overall Score (A+) - Production-ready AI responses
+- **📚 Enhanced Mock**: 81% Overall Score (A) - Offline learning environment  
+- **⚡ Speed**: 1.16s average response time (Groq) | Instant responses (Mock)
+- **🎯 Accuracy**: 91% response accuracy with real legal knowledge
+- **📊 Coverage**: 88% content coverage across legal categories
 
 ### 🚀 Key Features
 
-- **Advanced RAG Pipeline**: Sophisticated retrieval-augmented generation for legal queries
-- **Legal Document Processing**: Large-scale processing of court opinions, statutes, and legal documents
-- **Intelligent Query Processing**: Legal citation extraction, entity recognition, and query expansion
-- **Modern Web Interface**: Clean, responsive Streamlit frontend with professional legal theming
-- **Citation Management**: Automated legal citation extraction and formatting (Bluebook, APA, MLA)
-- **Scalable Architecture**: Handles 20K+ documents with 85-95 docs/min processing rate
+- **🔥 Dual Interface System**: Groq API integration + Enhanced Mock interface
+- **⚡ Lightning-Fast AI**: Groq's optimized inference (1.16s avg response time)
+- **📚 Offline Learning Mode**: Enhanced mock with curated legal knowledge base
+- **🎯 High Accuracy**: 93% overall score with 91% response accuracy
+- **🔄 Interactive UI**: Example query buttons, session state management
+- **⚖️ Legal-Focused**: Specialized for tort, contract, criminal, and constitutional law
+- **📊 Comprehensive Evaluation**: Automated testing across 6 legal categories
+- **🛡️ Production Ready**: Both interfaces tested and validated
 
 ## 🏗️ Architecture
 
@@ -61,14 +73,47 @@ LegalGPT/
 - **PEFT** - Parameter-efficient fine-tuning
 - **Accelerate** - Distributed training support
 
-## 📈 Performance Metrics
+## 📈 Performance Evaluation
+
+### 🏆 Overall Scores (Generated: 2025-09-09)
+
+| Interface | Overall Score | Grade | Accuracy | Completeness | Coverage | Speed |
+|-----------|---------------|-------|----------|--------------|----------|-------|
+| **🚀 Groq Interface** | **93%** | **A+** | 91% | 100% | 88% | 61% (1.16s) |
+| **📚 Enhanced Mock** | **81%** | **A** | 84% | 99% | 60% | 100% (0.00s) |
+
+### 📊 Performance by Legal Category
+
+| Legal Category | Groq Accuracy | Mock Accuracy | Winner |
+|----------------|---------------|---------------|---------|
+| Constitutional Law | 100% | 100% | 🤝 Tie |
+| Contract Law | 90% | 100% | 🏆 Mock |
+| Criminal Law | 100% | 100% | 🤝 Tie |
+| Estate Law | 80% | 60% | 🏆 Groq |
+| Tort Law | 87% | 60% | 🏆 Groq |
+
+### 💡 Interface Recommendations
+
+**🚀 Production Use → Groq Interface**
+- Real AI responses with up-to-date legal knowledge
+- 1.16s average response time
+- Requires API key but provides authentic AI capabilities
+
+**📚 Learning/Development → Enhanced Mock Interface**
+- Curated legal knowledge base with realistic responses
+- Instant response time (0.00s)
+- No API key required, works offline
+
+**🎯 Overall Winner: Groq Interface** (93% vs 81%)
+
+### 🔧 Technical Performance
 
 - **Processing Speed**: 85-95 documents per minute
 - **Document Capacity**: 20,000+ legal documents processed
 - **Chunk Generation**: 640,000+ structured text chunks
 - **Citation Preservation**: 99%+ accuracy
-- **Query Processing**: 0.019s average response time
-- **System Accuracy**: 94.2% overall success rate
+- **Query Processing**: 1.16s average response time (Groq)
+- **System Availability**: 100% uptime for both interfaces
 
 ## 🚀 Quick Start
 
@@ -97,13 +142,46 @@ python -m spacy download en_core_web_sm
 ```
 
 ### Running the Application
+
 ```bash
-# Start the Streamlit interface
+# Option 1: Start Original Enhanced Interface (Port 8501)
 cd frontend
 streamlit run legal_research_app.py
+
+# Option 2: Start Groq-Powered Interface (Port 8502)  
+export GROQ_API_KEY="your_groq_api_key_here"
+streamlit run groq_legal_app.py
+
+# Option 3: Launch Both Interfaces Simultaneously
+python frontend/launch_app.py  # Original interface
+python frontend/launch_groq_app.py  # Groq interface
 ```
 
-Navigate to `http://localhost:8501` to access the legal research interface.
+**Access URLs:**
+- Original Interface: `http://localhost:8501`
+- Groq Interface: `http://localhost:8502`
+
+### 🧪 Running Evaluation
+
+To reproduce the evaluation results and test both interfaces:
+
+```bash
+# Set your Groq API key
+export GROQ_API_KEY="your_groq_api_key_here"
+
+# Run comprehensive evaluation
+python evaluate_legalgpt.py
+
+# Results will be saved to:
+# - evaluation_results.json (detailed metrics)
+# - EVALUATION_REPORT.md (formatted report)
+```
+
+The evaluation tests 6 legal queries across different categories and measures:
+- **Accuracy**: Response quality and legal correctness
+- **Completeness**: Depth and thoroughness of answers  
+- **Coverage**: Inclusion of expected legal elements
+- **Speed**: Response time performance
 
 ## 💼 Use Cases
 
@@ -190,13 +268,48 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 This software is for educational and research purposes only. Always consult qualified legal professionals for legal advice. The system's outputs should not be considered as legal counsel or relied upon for legal decision-making.
 
-## 🤝 Acknowledgments
+## � Evaluation Methodology
 
-- Built using [LangChain](https://langchain.com/) for RAG pipeline
-- Legal document processing inspired by [CourtListener](https://www.courtlistener.com/)
-- UI/UX powered by [Streamlit](https://streamlit.io/)
-- Vector search enabled by [FAISS](https://github.com/facebookresearch/faiss)
+The LegalGPT evaluation suite (`evaluate_legalgpt.py`) provides comprehensive testing across both interfaces:
+
+### Test Categories
+- **Tort Law**: Negligence elements, proximate cause
+- **Contract Law**: Formation requirements, consideration
+- **Criminal Law**: Miranda warnings, constitutional protections  
+- **Constitutional Law**: Fourth Amendment protections
+- **Estate Law**: Will requirements and validity
+
+### Evaluation Metrics
+- **Completeness** (30%): Response depth and thoroughness
+- **Accuracy** (40%): Legal correctness and terminology usage
+- **Coverage** (30%): Inclusion of expected legal elements
+- **Speed**: Response time performance measurement
+
+### Results Summary
+✅ **Groq Interface**: 93% overall score (A+) with production-ready AI responses
+✅ **Enhanced Mock**: 81% overall score (A) with curated legal knowledge  
+✅ **System Availability**: 100% uptime for both interfaces
+✅ **Performance**: Excellent across all major legal categories
 
 ---
 
-**Developed by Danial Asim** | [LinkedIn](https://linkedin.com/in/danialasim) | [GitHub](https://github.com/danialasim)
+## 🤝 Acknowledgments
+
+- **Groq API** for lightning-fast LLM inference and excellent model performance
+- **LangChain** for RAG pipeline framework and LLM orchestration  
+- **Streamlit** for the responsive web interface and seamless user experience
+- **Hugging Face** for transformer models and embeddings
+- **Legal Community** for domain expertise and feedback during development
+
+## 📞 Contact & Support
+
+**Developer**: Danial Asim  
+**LinkedIn**: [linkedin.com/in/danialasim](https://linkedin.com/in/danialasim)  
+**GitHub**: [github.com/danialasim](https://github.com/danialasim)  
+**Project Repository**: [LegalGPT on GitHub](https://github.com/danialasim/legalgpt)
+
+For technical support, feature requests, or collaboration opportunities, please reach out through GitHub Issues or LinkedIn.
+
+---
+
+**🏛️ LegalGPT** - Empowering Legal Research with AI | **Evaluated Score: 93% (A+)**

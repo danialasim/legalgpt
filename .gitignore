@@ -1,4 +1,54 @@
-# Python
+# =====================================================
+# LegalGPT .gitignore - COMPREHENSIVE SECURITY
+# =====================================================
+# This file ensures NO sensitive data goes to GitHub
+
+# =====================================================
+# CRITICAL: API KEYS & SECRETS (NEVER UPLOAD)
+# =====================================================
+.env
+.env.*
+!.env.example
+**/api_keys.txt
+**/groq_api_key.txt
+**/secrets.json
+**/*api_key*
+**/*secret*
+**/*token*
+**/credentials*
+
+# =====================================================
+# CRITICAL: PERSONAL & SENSITIVE DATA (NEVER UPLOAD)
+# =====================================================
+# Raw legal documents (may contain sensitive info)
+data/raw/**/*.jsonl
+data/raw/**/*.json
+data/raw/**/*.csv
+data/raw/**/*.txt
+data/raw/**/*.pdf
+
+# Processed legal data
+data/processed/chunks/
+data/processed/large_scale_*/
+data/processed/metadata/
+
+# Vector databases and embeddings
+data/vector_db/**
+data/vector_db_legal/**
+data/embeddings/**
+*.faiss
+*.index
+*.pkl
+*.joblib
+
+# Model files and adapters
+data/models/adapters/
+data/models/base_model/
+data/models/ledgar_finetuned/
+
+# =====================================================
+# PYTHON & DEVELOPMENT
+# =====================================================
 __pycache__/
 *.py[cod]
 *$py.class
@@ -21,57 +71,107 @@ share/python-wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+MANIFEST
 
-# Virtual Environment
+# =====================================================
+# VIRTUAL ENVIRONMENTS (NEVER UPLOAD)
+# =====================================================
 venv/
 env/
 ENV/
-legalgpt_env/
-
-# Environment Variables
-.env
-.env.local
-.env.production
+.venv
 legelgpt/
-# Data Files
-data/raw/**/*.jsonl
-data/raw/**/*.json
-data/raw/**/*.csv
-data/models/**
-data/embeddings/**
-*.faiss
-*.index
+anaconda3/
+miniconda3/
+conda-meta/
+pkgs/
 
-# Model Files
+# =====================================================
+# LARGE MODEL FILES (NEVER UPLOAD)
+# =====================================================
 *.bin
 *.safetensors
 *.onnx
+*.model
+*.pt
+*.pth
 pytorch_model.bin
 model.safetensors
 
-# Logs
+# =====================================================
+# LOGS & SESSION DATA (NEVER UPLOAD)
+# =====================================================
 monitoring/logs/**
+logs/
 *.log
+frontend/sessions/**
+frontend/exports/**
 
-# Jupyter Notebooks
-.ipynb_checkpoints/
-notebooks/**/*.ipynb
+# =====================================================
+# SYSTEM & CACHE FILES
+# =====================================================
+.DS_Store
+Thumbs.db
+.AppleDouble
+.LSOverride
+._*
+.cache/
+.streamlit/
 
-# IDE
+# =====================================================
+# IDE & EDITOR FILES
+# =====================================================
 .vscode/
 .idea/
 *.swp
 *.swo
+*~
 
-# OS
-.DS_Store
-Thumbs.db
+# =====================================================
+# JUPYTER NOTEBOOKS (keep structure only)
+# =====================================================
+.ipynb_checkpoints/
 
-# Docker
-docker-compose.override.yml
-
-# Temporary files
+# =====================================================
+# TEMPORARY & ARCHIVE FILES
+# =====================================================
 tmp/
 temp/
 *.tmp
-data/
+.temp/
+.tmp/
+*.tar.gz
+*.zip
+*.rar
+*.7z
+
+# =====================================================
+# TESTING & COVERAGE
+# =====================================================
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# =====================================================
+# DOCKER
+# =====================================================
+docker-compose.override.yml
+
+# =====================================================
+# WHAT IS INCLUDED (safe for GitHub):
+# =====================================================
+# ✅ Source code (src/)
+# ✅ Frontend interfaces (frontend/*.py)
+# ✅ Documentation (*.md files)
+# ✅ Configuration templates (.env.example)
+# ✅ Requirements and setup files
+# ✅ Empty directory structures
+# ✅ Evaluation scripts and results
+# ✅ Development tools
+# 
+# ❌ NO personal data
+# ❌ NO API keys or secrets
+# ❌ NO large data files
+# ❌ NO model binaries
+# ❌ NO sensitive information
