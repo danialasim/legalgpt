@@ -407,7 +407,7 @@ with col1:
     
     # Enhanced search input
     search_query = st.text_area(
-        "",
+        "Legal Research Query",
         placeholder="💬 Ask your legal question here...\n\nExamples:\n• What are the elements of negligence in tort law?\n• Fourth Amendment search and seizure requirements\n• Contract formation and essential elements",
         height=120,
         key="search_query",

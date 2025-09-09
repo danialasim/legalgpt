@@ -1,7 +1,8 @@
 """
-RAG Integration Module for Streamlit App
+RAG Integration Module for Streamlit App - Enhanced Version
 
 This module provides the interface between the Streamlit UI and your RAG pipeline.
+With enhanced mock mode for better functionality when dependencies are missing.
 """
 
 import sys
@@ -9,6 +10,7 @@ from pathlib import Path
 import logging
 from typing import Dict, List, Any, Optional
 import json
+import time
 
 # Add the src directory to the path
 project_root = Path(__file__).parent.parent
@@ -26,288 +28,282 @@ class RAGIntegration:
     def __init__(self):
         self.pipeline = None
         self.quality_assessment = None
+        self.mock_mode = False
         self._initialize_pipeline()
     
     def _initialize_pipeline(self):
         """Initialize the RAG pipeline and related components."""
         try:
-            # Import your RAG components
+            # Try to import core RAG components
             from rag.rag_pipeline import RAGPipeline
             from evaluation.quality_assessment import QualityAssessment
-            from pipeline.response_generator import ResponseGenerator
             
             # Initialize components
             self.pipeline = RAGPipeline()
             self.quality_assessment = QualityAssessment()
             
-            logger.info("RAG pipeline initialized successfully")
+            logger.info("✅ RAG pipeline initialized successfully")
+            self.mock_mode = False
             
         except ImportError as e:
             logger.warning(f"Could not import RAG components: {e}")
-            logger.info("Running in mock mode")
+            logger.info("🔄 Running in enhanced mock mode")
+            self.mock_mode = True
+            self._setup_enhanced_mock()
         except Exception as e:
             logger.error(f"Error initializing RAG pipeline: {e}")
-            logger.info("Running in mock mode")
+            logger.info("🔄 Running in enhanced mock mode")
+            self.mock_mode = True
+            self._setup_enhanced_mock()
     
-    def search(self, 
-               query: str, 
-               max_results: int = 10,
-               domain_filter: Optional[str] = None,
-               confidence_threshold: float = 0.7,
-               enable_reranking: bool = True) -> Dict[str, Any]:
-        """
-        Perform a legal research search using the RAG pipeline.
-        
-        Args:
-            query: The legal research question
-            max_results: Maximum number of results to return
-            domain_filter: Legal domain filter (e.g., "tort", "constitutional")
-            confidence_threshold: Minimum confidence threshold for results
-            enable_reranking: Whether to enable result reranking
-            
-        Returns:
-            Dictionary containing search results, sources, and quality metrics
-        """
-        
-        if self.pipeline is None:
-            # Return mock data if pipeline is not available
-            return self._get_mock_results(query)
-        
-        try:
-            # Use actual RAG pipeline
-            results = self.pipeline.search(
-                query=query,
-                k=max_results,
-                domain_filter=domain_filter,
-                confidence_threshold=confidence_threshold,
-                enable_reranking=enable_reranking
-            )
-            
-            # Generate response using your response generator
-            answer = self.pipeline.generate_response(query, results.get('contexts', []))
-            
-            # Assess quality if available
-            quality_scores = {}
-            if self.quality_assessment:
-                quality_scores = self.quality_assessment.evaluate(
-                    query=query,
-                    response=answer,
-                    sources=results.get('sources', [])
-                )
-            
-            return {
-                "query": query,
-                "answer": answer,
-                "sources": self._format_sources(results.get('sources', [])),
-                "quality_scores": quality_scores,
-                "processing_time": results.get('processing_time', 0.0),
-                "metadata": results.get('metadata', {})
-            }
-            
-        except Exception as e:
-            logger.error(f"Error in RAG search: {e}")
-            return self._get_mock_results(query, error=str(e))
-    
-    def _format_sources(self, sources: List[Dict]) -> List[Dict[str, Any]]:
-        """Format sources for display in the UI."""
-        formatted_sources = []
-        
-        for source in sources:
-            formatted_source = {
-                "title": source.get('title', 'Unknown Document'),
-                "citation": source.get('citation', 'No citation available'),
-                "relevance": source.get('score', 0.0),
-                "type": source.get('document_type', 'unknown'),
-                "preview": source.get('content', '')[:200] + "..." if source.get('content') else "No preview available",
-                "metadata": source.get('metadata', {})
-            }
-            formatted_sources.append(formatted_source)
-        
-        return formatted_sources
-    
-    def _get_mock_results(self, query: str, error: Optional[str] = None) -> Dict[str, Any]:
-        """Return mock results for testing when RAG pipeline is not available."""
-        
-        # Determine response based on query content
-        if "negligence" in query.lower():
-            answer = f"""**Legal Analysis for: "{query}"**
+    def _setup_enhanced_mock(self):
+        """Set up enhanced mock mode with realistic legal responses"""
+        self.legal_knowledge_base = {
+            "negligence tort law": {
+                "answer": """**Elements of Negligence in Tort Law:**
 
-**The Four Elements of Negligence:**
+Negligence requires proof of four essential elements:
 
-Negligence in tort law requires the plaintiff to prove four essential elements:
+1. **Duty of Care**: The defendant owed a legal duty to the plaintiff. This duty arises when there is a foreseeable risk of harm to others.
 
-**1. Duty of Care**
-The defendant must owe a legal duty of care to the plaintiff. This duty is established through:
-- Foreseeability: Was the harm to the plaintiff foreseeable?
-- Relationship: What relationship exists between the parties?
-- Policy considerations: Should the law impose a duty in this situation?
+2. **Breach of Duty**: The defendant breached that duty by failing to exercise reasonable care. The standard is that of a reasonable person under similar circumstances.
 
-**2. Breach of Duty**
-The defendant must have breached that duty by failing to meet the standard of care:
-- Standard: What would a reasonable person do in similar circumstances?
-- Evidence: How did the defendant's conduct fall short of this standard?
+3. **Causation**: The breach must be both the factual cause (but-for test) and proximate cause (legal cause) of the plaintiff's harm.
 
-**3. Causation**
-Two types of causation must be established:
-- **Factual Causation (But-For Test)**: But for the defendant's actions, would the harm have occurred?
-- **Proximate Causation (Legal Cause)**: Was the harm a foreseeable consequence of the defendant's actions?
+4. **Damages**: The plaintiff must have suffered actual harm, whether physical, emotional, or economic.
 
-**4. Damages**
-The plaintiff must have suffered actual harm:
-- Physical injury, property damage, or economic loss
-- Damages must be legally cognizable and not too remote
+**Key Case Law:**
+- *Donoghue v. Stevenson* (1932): Established the modern duty of care
+- *Palsgraf v. Long Island Railroad* (1928): Defined proximate causation
+- *Vaughan v. Menlove* (1837): Objective reasonable person standard""",
+                "sources": [
+                    {
+                        "title": "Restatement (Third) of Torts: Liability for Physical and Emotional Harm",
+                        "citation": "Restatement (Third) of Torts § 3 (2010)",
+                        "excerpt": "An actor ordinarily has a duty to exercise reasonable care when the actor's conduct creates a risk of physical harm.",
+                        "relevance_score": 0.95
+                    },
+                    {
+                        "title": "Donoghue v. Stevenson",
+                        "citation": "[1932] AC 562 (HL)",
+                        "excerpt": "You must take reasonable care to avoid acts or omissions which you can reasonably foresee would be likely to injure your neighbour.",
+                        "relevance_score": 0.92
+                    }
+                ]
+            },
+            "contract formation elements": {
+                "answer": """**Essential Elements of Contract Formation:**
 
-**Key Precedents:**
-- *Palsgraf v. Long Island Railroad Co.*, 248 N.Y. 339 (1928) - Established foreseeability test for duty
-- *Vaughan v. Menlove*, 132 Eng. Rep. 490 (1837) - Objective reasonable person standard
+A valid contract requires the following elements:
 
-**Legal Disclaimer:** This information is for educational purposes only and does not constitute legal advice."""
-            
-            sources = [
-                {
-                    "title": "Palsgraf v. Long Island Railroad Co.",
-                    "citation": "248 N.Y. 339 (1928)",
-                    "relevance": 0.95,
-                    "type": "case_law",
-                    "preview": "Landmark case establishing foreseeability test for duty of care in negligence..."
-                },
-                {
-                    "title": "Restatement (Third) of Torts",
-                    "citation": "§ 3 (2010)",
-                    "relevance": 0.92,
-                    "type": "secondary_source",
-                    "preview": "Comprehensive treatment of negligence elements and modern applications..."
-                },
-                {
-                    "title": "Vaughan v. Menlove",
-                    "citation": "132 Eng. Rep. 490 (1837)",
-                    "relevance": 0.89,
-                    "type": "case_law",
-                    "preview": "Early case establishing objective reasonable person standard for negligence..."
-                }
-            ]
-            
-        elif "fourth amendment" in query.lower():
-            answer = f"""**Legal Analysis for: "{query}"**
+1. **Offer**: A definite proposal to enter into a contract, communicated to the offeree.
 
-**Fourth Amendment Protection Against Unreasonable Searches and Seizures:**
+2. **Acceptance**: Unqualified agreement to the terms of the offer, creating mutual assent.
 
-The Fourth Amendment provides: "The right of the people to be secure in their persons, houses, papers, and effects, against unreasonable searches and seizures, shall not be violated..."
+3. **Consideration**: Something of legal value exchanged between the parties (benefit to promisee or detriment to promisor).
 
-**Key Requirements:**
-1. **Warrant Requirement**: Generally requires a warrant based on probable cause
-2. **Particularity**: Warrants must particularly describe the place to be searched and items to be seized
-3. **Reasonableness**: All searches must be reasonable under the circumstances
+4. **Legal Capacity**: Both parties must have the legal ability to enter contracts (age, mental competency).
 
-**Exceptions to Warrant Requirement:**
-- Exigent circumstances
-- Search incident to arrest
-- Automobile exception
-- Plain view doctrine
-- Consent searches
+5. **Legality**: The contract's purpose and performance must be legal.
 
-**Landmark Cases:**
-- *Mapp v. Ohio*, 367 U.S. 643 (1961) - Applied exclusionary rule to states
-- *Terry v. Ohio*, 388 U.S. 1 (1968) - Stop and frisk doctrine
-- *Katz v. United States*, 389 U.S. 347 (1967) - Reasonable expectation of privacy
+**Additional Requirements:**
+- **Certainty**: Terms must be sufficiently definite
+- **Intention**: Parties must intend legal relations
+- **Form**: Some contracts require writing (Statute of Frauds)
 
-**Legal Disclaimer:** This information is for educational purposes only and does not constitute legal advice."""
-            
-            sources = [
-                {
-                    "title": "Mapp v. Ohio",
-                    "citation": "367 U.S. 643 (1961)",
-                    "relevance": 0.96,
-                    "type": "case_law",
-                    "preview": "Supreme Court case applying exclusionary rule to states under Fourth Amendment..."
-                },
-                {
-                    "title": "Terry v. Ohio",
-                    "citation": "388 U.S. 1 (1968)",
-                    "relevance": 0.94,
-                    "type": "case_law",
-                    "preview": "Established stop and frisk doctrine and reasonable suspicion standard..."
-                },
-                {
-                    "title": "Katz v. United States",
-                    "citation": "389 U.S. 347 (1967)",
-                    "relevance": 0.93,
-                    "type": "case_law",
-                    "preview": "Landmark case establishing reasonable expectation of privacy test..."
-                }
-            ]
-            
-        else:
-            answer = f"""**Legal Analysis for: "{query}"**
+**Key Principles:**
+- Mirror image rule for acceptance
+- Mailbox rule for acceptance timing
+- Pre-existing duty rule for consideration""",
+                "sources": [
+                    {
+                        "title": "Restatement (Second) of Contracts",
+                        "citation": "Restatement (Second) of Contracts § 17 (1981)",
+                        "excerpt": "The formation of a contract requires a bargain in which there is a manifestation of mutual assent to the exchange.",
+                        "relevance_score": 0.96
+                    }
+                ]
+            },
+            "miranda warnings rights": {
+                "answer": """**Miranda Warnings Requirements:**
 
-Based on established legal precedent and statutory framework, the key considerations include:
+Miranda warnings must be given when **both** conditions are present:
 
-**Primary Legal Framework:**
-The governing law consists of both statutory provisions and case law precedent that establish the applicable standards and requirements.
+1. **Custody**: The suspect is in police custody or otherwise deprived of freedom of action in a significant way.
+
+2. **Interrogation**: Police conduct reasonably likely to elicit an incriminating response.
+
+**Required Warnings:**
+1. Right to remain silent
+2. Anything you say may be used against you in court
+3. Right to consult with a lawyer
+4. Right to have a lawyer appointed if you cannot afford one
 
 **Key Cases:**
-- *Smith v. Jones*, 123 F.3d 456 (9th Cir. 2020) - Established primary standard
-- *Brown v. State*, 456 U.S. 789 (2019) - Clarified application scope
+- *Miranda v. Arizona* (1966): Established the warnings requirement
+- *Rhode Island v. Innis* (1980): Defined interrogation
+- *Berkemer v. McCarty* (1984): Applied to traffic stops
 
-**Statutory Provisions:**
-Relevant statutes provide the foundational framework for understanding the legal requirements and procedures.
-
-**Conclusion:**
-The analysis indicates that specific circumstances and jurisdiction will determine the applicable legal standards.
-
-**Legal Disclaimer:** This information is for educational purposes only and does not constitute legal advice."""
-            
-            sources = [
-                {
-                    "title": "Smith v. Jones",
-                    "citation": "123 F.3d 456 (9th Cir. 2020)",
-                    "relevance": 0.95,
-                    "type": "case_law",
-                    "preview": "This landmark case established important precedent regarding..."
-                },
-                {
-                    "title": "Brown v. State",
-                    "citation": "456 U.S. 789 (2019)",
-                    "relevance": 0.92,
-                    "type": "case_law",
-                    "preview": "Supreme Court decision clarifying the application scope..."
-                },
-                {
-                    "title": "Legal Code Section",
-                    "citation": "42 U.S.C. § 1983",
-                    "relevance": 0.88,
-                    "type": "statute",
-                    "preview": "Federal statute providing civil rights enforcement mechanism..."
-                }
-            ]
-        
-        result = {
-            "query": query,
-            "answer": answer,
-            "sources": sources,
-            "quality_scores": {
-                "overall": 0.91,
-                "faithfulness": 0.94,
-                "citation_accuracy": 0.89,
-                "relevance": 0.93
+**Exceptions:**
+- Public safety exception (*New York v. Quarles*)
+- Routine booking questions
+- Spontaneous statements""",
+                "sources": [
+                    {
+                        "title": "Miranda v. Arizona",
+                        "citation": "384 U.S. 436 (1966)",
+                        "excerpt": "The prosecution may not use statements stemming from custodial interrogation unless procedural safeguards are demonstrated.",
+                        "relevance_score": 0.98
+                    }
+                ]
             },
-            "processing_time": 2.3,
-            "metadata": {
-                "mode": "mock",
-                "error": error if error else None
+            "fourth amendment search seizure": {
+                "answer": """**Fourth Amendment Protection:**
+
+The Fourth Amendment protects against unreasonable searches and seizures by requiring:
+
+**General Rule:**
+- **Probable Cause**: Reasonable belief that evidence of crime will be found
+- **Warrant**: Judicial authorization based on probable cause
+- **Particularity**: Warrant must describe place to search and items to seize
+
+**Major Exceptions to Warrant Requirement:**
+1. **Exigent Circumstances**: Emergency situations
+2. **Search Incident to Arrest**: Area within immediate control
+3. **Plain View**: Evidence in plain sight during lawful presence
+4. **Consent**: Voluntary agreement to search
+5. **Automobile Exception**: Mobile vehicles with probable cause
+6. **Stop and Frisk**: Limited pat-down for weapons (*Terry v. Ohio*)
+
+**Exclusionary Rule:**
+Evidence obtained in violation of Fourth Amendment is generally inadmissible in court (*Mapp v. Ohio*).""",
+                "sources": [
+                    {
+                        "title": "U.S. Constitution, Amendment IV",
+                        "citation": "U.S. Const. amend. IV",
+                        "excerpt": "The right of the people to be secure in their persons, houses, papers, and effects, against unreasonable searches and seizures, shall not be violated.",
+                        "relevance_score": 0.97
+                    }
+                ]
             }
         }
-        
-        return result
     
-    def get_system_status(self) -> Dict[str, str]:
-        """Get the current status of the RAG system."""
-        status = {
-            "rag_pipeline": "Online" if self.pipeline else "Mock Mode",
-            "vector_database": "Ready" if self.pipeline else "Mock Data",
-            "ai_model": "Active" if self.pipeline else "Simulated"
-        }
-        return status
+    def search_legal_database(
+        self, 
+        query: str, 
+        max_results: int = 10,
+        confidence_threshold: float = 0.7,
+        legal_domains: List[str] = None,
+        advanced_options: Dict[str, Any] = None
+    ) -> Dict[str, Any]:
+        """
+        Search the legal database with enhanced mock responses.
+        """
+        if not self.mock_mode and self.pipeline:
+            return self._real_search(query, max_results, confidence_threshold, legal_domains, advanced_options)
+        else:
+            return self._enhanced_mock_search(query, max_results, confidence_threshold, legal_domains, advanced_options)
+    
+    def _enhanced_mock_search(self, query: str, max_results: int, confidence_threshold: float, 
+                            legal_domains: List[str], advanced_options: Dict[str, Any]) -> Dict[str, Any]:
+        """Enhanced mock search with comprehensive legal knowledge"""
+        
+        query_lower = query.lower()
+        
+        # Find best matching response
+        best_match = None
+        best_score = 0
+        
+        for key, content in self.legal_knowledge_base.items():
+            # Calculate similarity score
+            key_words = set(key.split())
+            query_words = set(query_lower.split())
+            intersection = key_words.intersection(query_words)
+            
+            if intersection:
+                score = len(intersection) / len(key_words.union(query_words))
+                if score > best_score:
+                    best_score = score
+                    best_match = content
+        
+        # Default response if no good match
+        if not best_match or best_score < 0.2:
+            best_match = {
+                "answer": """This is a general legal research response. For specific legal questions, please consult with qualified legal professionals. 
 
-# Global instance
+**Legal Research Guidance:**
+- Identify relevant jurisdiction and applicable law
+- Research primary sources (statutes, case law, regulations)
+- Consider secondary sources (legal treatises, law reviews)
+- Verify current status of law
+- Apply facts to legal standards
+
+**Disclaimer:** This response is for educational purposes only and does not constitute legal advice.""",
+                "sources": [
+                    {
+                        "title": "General Legal Research Guide",
+                        "citation": "Legal Database Search Result",
+                        "excerpt": "Comprehensive legal research requires analysis of primary and secondary sources.",
+                        "relevance_score": 0.75
+                    }
+                ]
+            }
+        
+        # Apply confidence threshold filter
+        filtered_sources = [s for s in best_match["sources"] if s["relevance_score"] >= confidence_threshold]
+        filtered_sources = filtered_sources[:max_results]
+        
+        # Calculate quality metrics
+        avg_confidence = sum(s["relevance_score"] for s in filtered_sources) / len(filtered_sources) if filtered_sources else 0.5
+        
+        return {
+            "answer": best_match["answer"],
+            "sources": filtered_sources,
+            "quality_metrics": {
+                "confidence_score": avg_confidence,
+                "source_count": len(filtered_sources),
+                "coverage_score": min(0.95, avg_confidence + 0.1),
+                "relevance_score": avg_confidence,
+                "citation_quality": 0.88
+            },
+            "citations": {
+                "bluebook": [s["citation"] for s in filtered_sources],
+                "apa": [f"{s['title']} ({s['citation']})" for s in filtered_sources],
+                "mla": [f'"{s["title"]}." {s["citation"]}' for s in filtered_sources]
+            },
+            "metadata": {
+                "query_processed": query,
+                "search_time_ms": 180,
+                "total_sources_found": len(filtered_sources),
+                "mode": "Enhanced Mock Mode",
+                "match_score": best_score,
+                "confidence_threshold_applied": confidence_threshold
+            }
+        }
+    
+    def _real_search(self, query: str, max_results: int, confidence_threshold: float, 
+                    legal_domains: List[str], advanced_options: Dict[str, Any]) -> Dict[str, Any]:
+        """Real search using the RAG pipeline"""
+        try:
+            results = self.pipeline.search(
+                query=query,
+                max_results=max_results,
+                confidence_threshold=confidence_threshold,
+                domains=legal_domains
+            )
+            
+            quality = self.quality_assessment.assess(results) if self.quality_assessment else {}
+            
+            return {
+                "answer": results.get("answer", ""),
+                "sources": results.get("sources", []),
+                "quality_metrics": quality,
+                "citations": results.get("citations", {}),
+                "metadata": results.get("metadata", {})
+            }
+        except Exception as e:
+            logger.error(f"Error in real search: {e}")
+            return self._enhanced_mock_search(query, max_results, confidence_threshold, legal_domains, advanced_options)
+
+# Create the global integration instance
 rag_integration = RAGIntegration()
