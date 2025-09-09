@@ -1,0 +1,880 @@
+{
+  "name": "langsmith",
+  "version": "0.3.39",
+  "build": "py310hecd8cb5_0",
+  "build_number": 0,
+  "channel": "https://repo.anaconda.com/pkgs/main",
+  "subdir": "osx-64",
+  "fn": "langsmith-0.3.39-py310hecd8cb5_0.conda",
+  "md5": "d65d2a25ae7a33b218e7e7e0cd7f0309",
+  "url": "https://repo.anaconda.com/pkgs/main/osx-64/langsmith-0.3.39-py310hecd8cb5_0.conda",
+  "sha256": "afbe0c885d7ca18be03386cd6353bd4df8261c8f587334d6fddd5a6e65ada681",
+  "depends": [
+    "python >=3.10,<3.11.0a0",
+    "httpx >=0.23.0,<1",
+    "packaging >=23.2",
+    "requests >=2.0.0,<3.0.0",
+    "orjson >=3.9.14,<4.0.0",
+    "requests-toolbelt >=1.0.0,<2",
+    "pydantic >=1.0.0,<3.0.0",
+    "zstandard >=0.23.0,<1.0.0"
+  ],
+  "constrains": [
+    "opentelemetry-exporter-otlp-proto-http >=1.30.0,<2.0.0",
+    "rich >=13.9.4,<14.0.0",
+    "langsmith-pyo3 >=0.1.0,<0.2.0",
+    "pytest >=7.0.0,<8.0.0",
+    "openai-agents >=0.0.3,<0.1",
+    "opentelemetry-sdk >=1.30.0,<2.0.0",
+    "opentelemetry-api >=1.30.0,<2.0.0"
+  ],
+  "license": "MIT",
+  "timestamp": 1746554015000,
+  "size": 731611,
+  "requested_spec": "None",
+  "package_tarball_full_path": "/opt/miniconda3/pkgs/langsmith-0.3.39-py310hecd8cb5_0.conda",
+  "extracted_package_dir": "/opt/miniconda3/pkgs/langsmith-0.3.39-py310hecd8cb5_0",
+  "files": [
+    "lib/python3.10/site-packages/langsmith-0.3.39.dist-info/INSTALLER",
+    "lib/python3.10/site-packages/langsmith-0.3.39.dist-info/METADATA",
+    "lib/python3.10/site-packages/langsmith-0.3.39.dist-info/RECORD",
+    "lib/python3.10/site-packages/langsmith-0.3.39.dist-info/REQUESTED",
+    "lib/python3.10/site-packages/langsmith-0.3.39.dist-info/WHEEL",
+    "lib/python3.10/site-packages/langsmith-0.3.39.dist-info/direct_url.json",
+    "lib/python3.10/site-packages/langsmith-0.3.39.dist-info/entry_points.txt",
+    "lib/python3.10/site-packages/langsmith/__init__.py",
+    "lib/python3.10/site-packages/langsmith/__pycache__/__init__.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/__pycache__/_expect.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/__pycache__/anonymizer.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/__pycache__/async_client.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/__pycache__/client.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/__pycache__/middleware.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/__pycache__/pytest_plugin.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/__pycache__/run_helpers.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/__pycache__/run_trees.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/__pycache__/schemas.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/__pycache__/utils.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/_expect.py",
+    "lib/python3.10/site-packages/langsmith/_internal/__init__.py",
+    "lib/python3.10/site-packages/langsmith/_internal/__pycache__/__init__.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/_internal/__pycache__/_aiter.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/_internal/__pycache__/_background_thread.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/_internal/__pycache__/_beta_decorator.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/_internal/__pycache__/_compressed_traces.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/_internal/__pycache__/_constants.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/_internal/__pycache__/_edit_distance.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/_internal/__pycache__/_embedding_distance.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/_internal/__pycache__/_multipart.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/_internal/__pycache__/_operations.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/_internal/__pycache__/_orjson.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/_internal/__pycache__/_patch.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/_internal/__pycache__/_serde.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/_internal/_aiter.py",
+    "lib/python3.10/site-packages/langsmith/_internal/_background_thread.py",
+    "lib/python3.10/site-packages/langsmith/_internal/_beta_decorator.py",
+    "lib/python3.10/site-packages/langsmith/_internal/_compressed_traces.py",
+    "lib/python3.10/site-packages/langsmith/_internal/_constants.py",
+    "lib/python3.10/site-packages/langsmith/_internal/_edit_distance.py",
+    "lib/python3.10/site-packages/langsmith/_internal/_embedding_distance.py",
+    "lib/python3.10/site-packages/langsmith/_internal/_multipart.py",
+    "lib/python3.10/site-packages/langsmith/_internal/_operations.py",
+    "lib/python3.10/site-packages/langsmith/_internal/_orjson.py",
+    "lib/python3.10/site-packages/langsmith/_internal/_patch.py",
+    "lib/python3.10/site-packages/langsmith/_internal/_serde.py",
+    "lib/python3.10/site-packages/langsmith/_internal/otel/__pycache__/_otel_client.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/_internal/otel/__pycache__/_otel_exporter.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/_internal/otel/_otel_client.py",
+    "lib/python3.10/site-packages/langsmith/_internal/otel/_otel_exporter.py",
+    "lib/python3.10/site-packages/langsmith/anonymizer.py",
+    "lib/python3.10/site-packages/langsmith/async_client.py",
+    "lib/python3.10/site-packages/langsmith/beta/__init__.py",
+    "lib/python3.10/site-packages/langsmith/beta/__pycache__/__init__.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/beta/__pycache__/_evals.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/beta/_evals.py",
+    "lib/python3.10/site-packages/langsmith/cli/README.md",
+    "lib/python3.10/site-packages/langsmith/client.py",
+    "lib/python3.10/site-packages/langsmith/env/__init__.py",
+    "lib/python3.10/site-packages/langsmith/env/__pycache__/__init__.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/env/__pycache__/_git.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/env/__pycache__/_runtime_env.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/env/_git.py",
+    "lib/python3.10/site-packages/langsmith/env/_runtime_env.py",
+    "lib/python3.10/site-packages/langsmith/evaluation/__init__.py",
+    "lib/python3.10/site-packages/langsmith/evaluation/__pycache__/__init__.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/evaluation/__pycache__/_arunner.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/evaluation/__pycache__/_name_generation.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/evaluation/__pycache__/_runner.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/evaluation/__pycache__/evaluator.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/evaluation/__pycache__/llm_evaluator.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/evaluation/__pycache__/string_evaluator.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/evaluation/_arunner.py",
+    "lib/python3.10/site-packages/langsmith/evaluation/_name_generation.py",
+    "lib/python3.10/site-packages/langsmith/evaluation/_runner.py",
+    "lib/python3.10/site-packages/langsmith/evaluation/evaluator.py",
+    "lib/python3.10/site-packages/langsmith/evaluation/integrations/__init__.py",
+    "lib/python3.10/site-packages/langsmith/evaluation/integrations/__pycache__/__init__.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/evaluation/integrations/__pycache__/_langchain.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/evaluation/integrations/_langchain.py",
+    "lib/python3.10/site-packages/langsmith/evaluation/integrations/test.excalidraw.png",
+    "lib/python3.10/site-packages/langsmith/evaluation/llm_evaluator.py",
+    "lib/python3.10/site-packages/langsmith/evaluation/string_evaluator.py",
+    "lib/python3.10/site-packages/langsmith/middleware.py",
+    "lib/python3.10/site-packages/langsmith/py.typed",
+    "lib/python3.10/site-packages/langsmith/pytest_plugin.py",
+    "lib/python3.10/site-packages/langsmith/run_helpers.py",
+    "lib/python3.10/site-packages/langsmith/run_trees.py",
+    "lib/python3.10/site-packages/langsmith/schemas.py",
+    "lib/python3.10/site-packages/langsmith/testing/__init__.py",
+    "lib/python3.10/site-packages/langsmith/testing/__pycache__/__init__.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/testing/__pycache__/_internal.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/testing/_internal.py",
+    "lib/python3.10/site-packages/langsmith/utils.py",
+    "lib/python3.10/site-packages/langsmith/wrappers/__init__.py",
+    "lib/python3.10/site-packages/langsmith/wrappers/__pycache__/__init__.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/wrappers/__pycache__/_agent_utils.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/wrappers/__pycache__/_anthropic.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/wrappers/__pycache__/_openai.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/wrappers/__pycache__/_openai_agents.cpython-310.pyc",
+    "lib/python3.10/site-packages/langsmith/wrappers/_agent_utils.py",
+    "lib/python3.10/site-packages/langsmith/wrappers/_anthropic.py",
+    "lib/python3.10/site-packages/langsmith/wrappers/_openai.py",
+    "lib/python3.10/site-packages/langsmith/wrappers/_openai_agents.py"
+  ],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": [
+      {
+        "_path": "lib/python3.10/site-packages/langsmith-0.3.39.dist-info/INSTALLER",
+        "path_type": "hardlink",
+        "sha256": "d0edee15f91b406f3f99726e44eb990be6e34fd0345b52b910c568e0eef6a2a8",
+        "size_in_bytes": 5,
+        "sha256_in_prefix": "d0edee15f91b406f3f99726e44eb990be6e34fd0345b52b910c568e0eef6a2a8"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith-0.3.39.dist-info/METADATA",
+        "path_type": "hardlink",
+        "sha256": "442c7ac27f71247ddab46ca638d498d1cde3839744321c3d6d36263633c62fbe",
+        "size_in_bytes": 15114,
+        "sha256_in_prefix": "442c7ac27f71247ddab46ca638d498d1cde3839744321c3d6d36263633c62fbe"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith-0.3.39.dist-info/RECORD",
+        "path_type": "hardlink",
+        "sha256": "da6c4ec8b4ee60780b910710258daae7def06a6fa1f3cb2e1ff1e4cb093c9b78",
+        "size_in_bytes": 7868,
+        "sha256_in_prefix": "da6c4ec8b4ee60780b910710258daae7def06a6fa1f3cb2e1ff1e4cb093c9b78"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith-0.3.39.dist-info/REQUESTED",
+        "path_type": "hardlink",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_in_bytes": 0,
+        "sha256_in_prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith-0.3.39.dist-info/WHEEL",
+        "path_type": "hardlink",
+        "sha256": "ed9f3fdbbb9a1c8fd4640738528c783e906143d639fe6a1d65758cc6d522e0d5",
+        "size_in_bytes": 88,
+        "sha256_in_prefix": "ed9f3fdbbb9a1c8fd4640738528c783e906143d639fe6a1d65758cc6d522e0d5"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith-0.3.39.dist-info/direct_url.json",
+        "path_type": "hardlink",
+        "sha256": "8473fffa0461722411d5ac5b3346dbe286ae5642d11ee291623fe7e11e8c4a54",
+        "size_in_bytes": 147,
+        "sha256_in_prefix": "8473fffa0461722411d5ac5b3346dbe286ae5642d11ee291623fe7e11e8c4a54"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith-0.3.39.dist-info/entry_points.txt",
+        "path_type": "hardlink",
+        "sha256": "44e9462e9525ecde3c20eb93a85d9a8f597a2575e432e89f9d420c9b5730799a",
+        "size_in_bytes": 53,
+        "sha256_in_prefix": "44e9462e9525ecde3c20eb93a85d9a8f597a2575e432e89f9d420c9b5730799a"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/__init__.py",
+        "path_type": "hardlink",
+        "sha256": "c7d935712dbd9de1c15a59a00a77be713d610020864573e27a4ac02afd2c1212",
+        "size_in_bytes": 3437,
+        "sha256_in_prefix": "c7d935712dbd9de1c15a59a00a77be713d610020864573e27a4ac02afd2c1212"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/__pycache__/__init__.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "103025100e66e5ad51d5403da26ad14c717c8bc67439bdea01e02e9bff89c742",
+        "size_in_bytes": 2302,
+        "sha256_in_prefix": "103025100e66e5ad51d5403da26ad14c717c8bc67439bdea01e02e9bff89c742"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/__pycache__/_expect.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "68472bec60fa8ff7fa746475ad3e12ffaa3e382a85f8f1b1180e5e04ca626348",
+        "size_in_bytes": 14917,
+        "sha256_in_prefix": "68472bec60fa8ff7fa746475ad3e12ffaa3e382a85f8f1b1180e5e04ca626348"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/__pycache__/anonymizer.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "207488ed16dcd11d0d5c572e121677bbdf56135d49e83420db605e6996046e3b",
+        "size_in_bytes": 5636,
+        "sha256_in_prefix": "207488ed16dcd11d0d5c572e121677bbdf56135d49e83420db605e6996046e3b"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/__pycache__/async_client.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "59268796f03849a4ca3d9f7ac0d74c60d23e113a992de08b05aa4375452c742d",
+        "size_in_bytes": 58548,
+        "sha256_in_prefix": "59268796f03849a4ca3d9f7ac0d74c60d23e113a992de08b05aa4375452c742d"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/__pycache__/client.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "f63a353ef288665ac6af97662570fc2808d8f600be52db93d6a8d97b63bbe866",
+        "size_in_bytes": 230800,
+        "sha256_in_prefix": "f63a353ef288665ac6af97662570fc2808d8f600be52db93d6a8d97b63bbe866"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/__pycache__/middleware.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "a8cede8bd374bcb3cdfb4be9b4eed2b9998ac2c4761076e7de28987e02d6077b",
+        "size_in_bytes": 1926,
+        "sha256_in_prefix": "a8cede8bd374bcb3cdfb4be9b4eed2b9998ac2c4761076e7de28987e02d6077b"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/__pycache__/pytest_plugin.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "d996227af7b6b0d5634825e09bef9ad0b17cc7ab394c6701084e31848d08534b",
+        "size_in_bytes": 11020,
+        "sha256_in_prefix": "d996227af7b6b0d5634825e09bef9ad0b17cc7ab394c6701084e31848d08534b"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/__pycache__/run_helpers.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "88b18a3c4fb8094008a459f28c45d6d8fe311e9fa6e5a51cfbb0212911fe8e67",
+        "size_in_bytes": 47776,
+        "sha256_in_prefix": "88b18a3c4fb8094008a459f28c45d6d8fe311e9fa6e5a51cfbb0212911fe8e67"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/__pycache__/run_trees.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "c96ea77c1ecf6161435de1b794b9944d48bf46ac12807b2fbc35b3d2cd7c7d4f",
+        "size_in_bytes": 18219,
+        "sha256_in_prefix": "c96ea77c1ecf6161435de1b794b9944d48bf46ac12807b2fbc35b3d2cd7c7d4f"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/__pycache__/schemas.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "11cc21c68a4fbc386afb14be45260e38e164f4c23788453ed459b660db67d96a",
+        "size_in_bytes": 28679,
+        "sha256_in_prefix": "11cc21c68a4fbc386afb14be45260e38e164f4c23788453ed459b660db67d96a"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/__pycache__/utils.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "1711877e8efbe1b96ff34566fe8e7779bf20353503a5e57e2c16f0b98b2eda10",
+        "size_in_bytes": 27095,
+        "sha256_in_prefix": "1711877e8efbe1b96ff34566fe8e7779bf20353503a5e57e2c16f0b98b2eda10"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_expect.py",
+        "path_type": "hardlink",
+        "sha256": "4b6c6a036721d028d0eb22eef528c57b6a941ea1dc604eb48f4db80873e4ddc7",
+        "size_in_bytes": 14971,
+        "sha256_in_prefix": "4b6c6a036721d028d0eb22eef528c57b6a941ea1dc604eb48f4db80873e4ddc7"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/__init__.py",
+        "path_type": "hardlink",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_in_bytes": 0,
+        "sha256_in_prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/__pycache__/__init__.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "bb21dafc595723d3e8631c7108d4e40e3dafa3bfa8606da27860c721ba1fb3c6",
+        "size_in_bytes": 153,
+        "sha256_in_prefix": "bb21dafc595723d3e8631c7108d4e40e3dafa3bfa8606da27860c721ba1fb3c6"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/__pycache__/_aiter.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "6fc2a86ed2717af603fdf71873f5c086f38f59ec29b10aebc57485b142eb7572",
+        "size_in_bytes": 12224,
+        "sha256_in_prefix": "6fc2a86ed2717af603fdf71873f5c086f38f59ec29b10aebc57485b142eb7572"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/__pycache__/_background_thread.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "1c7cbad66b45b860a90be687547ab18c2e2fdf20ccc6a0b2aa140fd1349b145b",
+        "size_in_bytes": 12617,
+        "sha256_in_prefix": "1c7cbad66b45b860a90be687547ab18c2e2fdf20ccc6a0b2aa140fd1349b145b"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/__pycache__/_beta_decorator.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "16b6df9c370020f94e8430c68bcff2bce21e445d3309dfbe5de5335a820cba61",
+        "size_in_bytes": 1111,
+        "sha256_in_prefix": "16b6df9c370020f94e8430c68bcff2bce21e445d3309dfbe5de5335a820cba61"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/__pycache__/_compressed_traces.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "994632dabd08a4ffc8651f7ae0e2de3a3b8ab822b64e3cc855cd6ddabebce817",
+        "size_in_bytes": 1142,
+        "sha256_in_prefix": "994632dabd08a4ffc8651f7ae0e2de3a3b8ab822b64e3cc855cd6ddabebce817"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/__pycache__/_constants.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "d71f2e04e056fcddfc6d3e305ee2275ad020da5829fbdebb1b195b7ca62c078e",
+        "size_in_bytes": 392,
+        "sha256_in_prefix": "d71f2e04e056fcddfc6d3e305ee2275ad020da5829fbdebb1b195b7ca62c078e"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/__pycache__/_edit_distance.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "8b9d43a683e8ae33c8b5256d69598ca24782ba3b62b1bed602c77377b64ee962",
+        "size_in_bytes": 1978,
+        "sha256_in_prefix": "8b9d43a683e8ae33c8b5256d69598ca24782ba3b62b1bed602c77377b64ee962"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/__pycache__/_embedding_distance.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "c866c7a2a6838c6ba97574ed9b94a404223f02ceaa55c51c634b1104cfa6de8d",
+        "size_in_bytes": 6559,
+        "sha256_in_prefix": "c866c7a2a6838c6ba97574ed9b94a404223f02ceaa55c51c634b1104cfa6de8d"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/__pycache__/_multipart.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "dfd676ce01a3fc50270957300b148dc434e2a3aed2f68dff680d532e5274f932",
+        "size_in_bytes": 1260,
+        "sha256_in_prefix": "dfd676ce01a3fc50270957300b148dc434e2a3aed2f68dff680d532e5274f932"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/__pycache__/_operations.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "874ba258beeaa57d445bfc5f535dfc9760c61a47145ad313732f042afeebb79e",
+        "size_in_bytes": 7666,
+        "sha256_in_prefix": "874ba258beeaa57d445bfc5f535dfc9760c61a47145ad313732f042afeebb79e"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/__pycache__/_orjson.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "ee223e0e6be322bdbee7b10007839505f13f6536f04537d8afa5a404a603be61",
+        "size_in_bytes": 2428,
+        "sha256_in_prefix": "ee223e0e6be322bdbee7b10007839505f13f6536f04537d8afa5a404a603be61"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/__pycache__/_patch.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "62ad5430033332400535c0fb36f236f9b9f28e319ec7ee6d33048382e2f4d4b0",
+        "size_in_bytes": 3158,
+        "sha256_in_prefix": "62ad5430033332400535c0fb36f236f9b9f28e319ec7ee6d33048382e2f4d4b0"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/__pycache__/_serde.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "005f40468940c399d3169f6fe6b492af99c0cf8fbd4f653b9fe7ed0cfe65c6f1",
+        "size_in_bytes": 3872,
+        "sha256_in_prefix": "005f40468940c399d3169f6fe6b492af99c0cf8fbd4f653b9fe7ed0cfe65c6f1"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/_aiter.py",
+        "path_type": "hardlink",
+        "sha256": "936bf79d3a8c4c31ea3b0479f193ff5a7f4d83f8b4ef160fde979022df1f606c",
+        "size_in_bytes": 12147,
+        "sha256_in_prefix": "936bf79d3a8c4c31ea3b0479f193ff5a7f4d83f8b4ef160fde979022df1f606c"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/_background_thread.py",
+        "path_type": "hardlink",
+        "sha256": "2299bf045cc17eaa92356800f4613d14a945a7996ca63661f2252d0b41a43030",
+        "size_in_bytes": 20461,
+        "sha256_in_prefix": "2299bf045cc17eaa92356800f4613d14a945a7996ca63661f2252d0b41a43030"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/_beta_decorator.py",
+        "path_type": "hardlink",
+        "sha256": "fe550c67218fde66ce6e83f10f19229ec91c65e9a85c8fa7f248bf68fbb5862a",
+        "size_in_bytes": 574,
+        "sha256_in_prefix": "fe550c67218fde66ce6e83f10f19229ec91c65e9a85c8fa7f248bf68fbb5862a"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/_compressed_traces.py",
+        "path_type": "hardlink",
+        "sha256": "1e1f58d24bfcf777d825101b13b39448ba78865ae46ea8ecdb5fc00451c5d48a",
+        "size_in_bytes": 860,
+        "sha256_in_prefix": "1e1f58d24bfcf777d825101b13b39448ba78865ae46ea8ecdb5fc00451c5d48a"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/_constants.py",
+        "path_type": "hardlink",
+        "sha256": "c5d7879d46dd8f718bb9c809833e11999b60fa7298c61054edccf8bda73bc8ea",
+        "size_in_bytes": 236,
+        "sha256_in_prefix": "c5d7879d46dd8f718bb9c809833e11999b60fa7298c61054edccf8bda73bc8ea"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/_edit_distance.py",
+        "path_type": "hardlink",
+        "sha256": "c13e5b52b8135b9b055b2f98418af70087361b80b9262962e7b2199a1d94a644",
+        "size_in_bytes": 1961,
+        "sha256_in_prefix": "c13e5b52b8135b9b055b2f98418af70087361b80b9262962e7b2199a1d94a644"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/_embedding_distance.py",
+        "path_type": "hardlink",
+        "sha256": "a30d2782be583b40d27da2892459616bb75d1ada97a4dfbb39713918bc706535",
+        "size_in_bytes": 6025,
+        "sha256_in_prefix": "a30d2782be583b40d27da2892459616bb75d1ada97a4dfbb39713918bc706535"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/_multipart.py",
+        "path_type": "hardlink",
+        "sha256": "aaa330f7fcf8698e5a1c69d4622a7eb3208f3c2e8ff404bb9a01507561f2e4d9",
+        "size_in_bytes": 906,
+        "sha256_in_prefix": "aaa330f7fcf8698e5a1c69d4622a7eb3208f3c2e8ff404bb9a01507561f2e4d9"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/_operations.py",
+        "path_type": "hardlink",
+        "sha256": "05e1c45f96460723acc1969b6fb1ce759ab68f14e2701e26b42c3f6f2684666b",
+        "size_in_bytes": 11170,
+        "sha256_in_prefix": "05e1c45f96460723acc1969b6fb1ce759ab68f14e2701e26b42c3f6f2684666b"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/_orjson.py",
+        "path_type": "hardlink",
+        "sha256": "06b85c0a43593ef3ecb4b6cbf7df6e30c54ce95e92cac49330a1ec2a6810dec1",
+        "size_in_bytes": 2619,
+        "sha256_in_prefix": "06b85c0a43593ef3ecb4b6cbf7df6e30c54ce95e92cac49330a1ec2a6810dec1"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/_patch.py",
+        "path_type": "hardlink",
+        "sha256": "f106ce1e52b11db5dd6f36d256ca534fa35efa0a6b0c8ca8888dd813ab7745f2",
+        "size_in_bytes": 3401,
+        "sha256_in_prefix": "f106ce1e52b11db5dd6f36d256ca534fa35efa0a6b0c8ca8888dd813ab7745f2"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/_serde.py",
+        "path_type": "hardlink",
+        "sha256": "c29d527bf80b13e2c24bf2717f02356d6c2a5862a33ac187306185810eca5ac2",
+        "size_in_bytes": 5192,
+        "sha256_in_prefix": "c29d527bf80b13e2c24bf2717f02356d6c2a5862a33ac187306185810eca5ac2"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/otel/__pycache__/_otel_client.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "23376b9b86444cca591f98e08108c0ef474d85a318029257c77f617ea06464c9",
+        "size_in_bytes": 2152,
+        "sha256_in_prefix": "23376b9b86444cca591f98e08108c0ef474d85a318029257c77f617ea06464c9"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/otel/__pycache__/_otel_exporter.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "54c270e67a272b5ebb18eff4c69d310e24d0f897a94112f73be84ad1137d3869",
+        "size_in_bytes": 15378,
+        "sha256_in_prefix": "54c270e67a272b5ebb18eff4c69d310e24d0f897a94112f73be84ad1137d3869"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/otel/_otel_client.py",
+        "path_type": "hardlink",
+        "sha256": "0f1f0de30cb80ee33dbdeb3091b7975f702d38462edd44094f7bb8bd1fcc661c",
+        "size_in_bytes": 2566,
+        "sha256_in_prefix": "0f1f0de30cb80ee33dbdeb3091b7975f702d38462edd44094f7bb8bd1fcc661c"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/_internal/otel/_otel_exporter.py",
+        "path_type": "hardlink",
+        "sha256": "462f0431f705ad0614ef657027ad9efe770758803b0d0ecac44a86e6aacb0b16",
+        "size_in_bytes": 26231,
+        "sha256_in_prefix": "462f0431f705ad0614ef657027ad9efe770758803b0d0ecac44a86e6aacb0b16"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/anonymizer.py",
+        "path_type": "hardlink",
+        "sha256": "5451b0b90750fc446e911bd582c842f830b06e9de70d55491fd2b22ac5b212f0",
+        "size_in_bytes": 6413,
+        "sha256_in_prefix": "5451b0b90750fc446e911bd582c842f830b06e9de70d55491fd2b22ac5b212f0"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/async_client.py",
+        "path_type": "hardlink",
+        "sha256": "fc665010cc20a6a3f532823cec5fa6b0437cdf65e2a33ae123b4a8cf3e42184f",
+        "size_in_bytes": 69923,
+        "sha256_in_prefix": "fc665010cc20a6a3f532823cec5fa6b0437cdf65e2a33ae123b4a8cf3e42184f"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/beta/__init__.py",
+        "path_type": "hardlink",
+        "sha256": "c53872c18a7c2542de72a76e2cd2386802dfec5fc39c0bb846bc111d518d4ecd",
+        "size_in_bytes": 251,
+        "sha256_in_prefix": "c53872c18a7c2542de72a76e2cd2386802dfec5fc39c0bb846bc111d518d4ecd"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/beta/__pycache__/__init__.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "6be68084e0800799f5850a6a1e6f236488107575c9f0b56d31bab81d534fae72",
+        "size_in_bytes": 402,
+        "sha256_in_prefix": "6be68084e0800799f5850a6a1e6f236488107575c9f0b56d31bab81d534fae72"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/beta/__pycache__/_evals.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "64b10edaf1c2fb9a59e4bd6d783a1ff2e61c1fd9a650f0a37d820f9e0f8f1dec",
+        "size_in_bytes": 8265,
+        "sha256_in_prefix": "64b10edaf1c2fb9a59e4bd6d783a1ff2e61c1fd9a650f0a37d820f9e0f8f1dec"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/beta/_evals.py",
+        "path_type": "hardlink",
+        "sha256": "493b0ab25b2271bf755647aa429112d4d6f845417681a00277be94f03c137db9",
+        "size_in_bytes": 8197,
+        "sha256_in_prefix": "493b0ab25b2271bf755647aa429112d4d6f845417681a00277be94f03c137db9"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/cli/README.md",
+        "path_type": "hardlink",
+        "sha256": "460f286b920a413d87122993ed32bb48c46f22b35ddb853f2bf724913fc226d0",
+        "size_in_bytes": 222,
+        "sha256_in_prefix": "460f286b920a413d87122993ed32bb48c46f22b35ddb853f2bf724913fc226d0"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/client.py",
+        "path_type": "hardlink",
+        "sha256": "383aef8ecc82c6feae685ccd78961fb06de34b79a13229d75a4137a5cfd11895",
+        "size_in_bytes": 308646,
+        "sha256_in_prefix": "383aef8ecc82c6feae685ccd78961fb06de34b79a13229d75a4137a5cfd11895"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/env/__init__.py",
+        "path_type": "hardlink",
+        "sha256": "7cc0029d9fed60ec9a7cb00b7ef6026115ae03d26e1c9bb902e8a8c59af9bb60",
+        "size_in_bytes": 840,
+        "sha256_in_prefix": "7cc0029d9fed60ec9a7cb00b7ef6026115ae03d26e1c9bb902e8a8c59af9bb60"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/env/__pycache__/__init__.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "8872fd626beb3b74d7d6e16e150238daf313327104e777ffc4a1d6cad247c26c",
+        "size_in_bytes": 769,
+        "sha256_in_prefix": "8872fd626beb3b74d7d6e16e150238daf313327104e777ffc4a1d6cad247c26c"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/env/__pycache__/_git.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "6edd9a6c57e0c13b0a09bc328906369b43047fecd47821d9b53676ef1c90014f",
+        "size_in_bytes": 1946,
+        "sha256_in_prefix": "6edd9a6c57e0c13b0a09bc328906369b43047fecd47821d9b53676ef1c90014f"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/env/__pycache__/_runtime_env.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "91a28091e32e91c5c2a4aa4699d767f06a422795505b9befcc15de48fc34341a",
+        "size_in_bytes": 5950,
+        "sha256_in_prefix": "91a28091e32e91c5c2a4aa4699d767f06a422795505b9befcc15de48fc34341a"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/env/_git.py",
+        "path_type": "hardlink",
+        "sha256": "5be5659a4f8e709479d7ecedfd46d76bfb1b06ca193123d3aaefe7e5bca26f3d",
+        "size_in_bytes": 1913,
+        "sha256_in_prefix": "5be5659a4f8e709479d7ecedfd46d76bfb1b06ca193123d3aaefe7e5bca26f3d"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/env/_runtime_env.py",
+        "path_type": "hardlink",
+        "sha256": "e5daa063d8c06a33111497afbc329180b0625818f837a793463286cf028e6232",
+        "size_in_bytes": 6928,
+        "sha256_in_prefix": "e5daa063d8c06a33111497afbc329180b0625818f837a793463286cf028e6232"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/evaluation/__init__.py",
+        "path_type": "hardlink",
+        "sha256": "895e93de561917c1f49167d8f2ad660a25f610f5049974c8e4672815b1871d88",
+        "size_in_bytes": 2515,
+        "sha256_in_prefix": "895e93de561917c1f49167d8f2ad660a25f610f5049974c8e4672815b1871d88"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/evaluation/__pycache__/__init__.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "10a8ada8fb3579a516792c2d0736930e95c01c86e8a234a11ad9156e8e35d098",
+        "size_in_bytes": 1752,
+        "sha256_in_prefix": "10a8ada8fb3579a516792c2d0736930e95c01c86e8a234a11ad9156e8e35d098"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/evaluation/__pycache__/_arunner.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "e8960b1b98f510e984c80dae20a3386755ec7f55429d3d2d104f82e95fc37597",
+        "size_in_bytes": 42676,
+        "sha256_in_prefix": "e8960b1b98f510e984c80dae20a3386755ec7f55429d3d2d104f82e95fc37597"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/evaluation/__pycache__/_name_generation.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "ba802479ab2a482d03bdd0aca77daad84f0f3f117681ce6ad9cfbea3880f4010",
+        "size_in_bytes": 5905,
+        "sha256_in_prefix": "ba802479ab2a482d03bdd0aca77daad84f0f3f117681ce6ad9cfbea3880f4010"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/evaluation/__pycache__/_runner.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "cf1c38b5e2757bdeac28f453f3075a989fff220b170b4052ea457ca546003bb0",
+        "size_in_bytes": 72183,
+        "sha256_in_prefix": "cf1c38b5e2757bdeac28f453f3075a989fff220b170b4052ea457ca546003bb0"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/evaluation/__pycache__/evaluator.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "a27f0818c83ddd76c3b5e0a8bbbed243393cad88652d7b7c6d8a154b85a61f2b",
+        "size_in_bytes": 25724,
+        "sha256_in_prefix": "a27f0818c83ddd76c3b5e0a8bbbed243393cad88652d7b7c6d8a154b85a61f2b"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/evaluation/__pycache__/llm_evaluator.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "f235668a8ddcc418e1e4adf8df8c5c1796469747c28acc0d5dd00d1ef9336767",
+        "size_in_bytes": 9395,
+        "sha256_in_prefix": "f235668a8ddcc418e1e4adf8df8c5c1796469747c28acc0d5dd00d1ef9336767"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/evaluation/__pycache__/string_evaluator.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "74c8037b650e280ab1899036e97853ea7d72effab562704bfc1d613cdf11b8d4",
+        "size_in_bytes": 1580,
+        "sha256_in_prefix": "74c8037b650e280ab1899036e97853ea7d72effab562704bfc1d613cdf11b8d4"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/evaluation/_arunner.py",
+        "path_type": "hardlink",
+        "sha256": "c40b48783b1d400832e285500d50f930d69bb3b27cfe15261c40bad7b1cc7ded",
+        "size_in_bytes": 52963,
+        "sha256_in_prefix": "c40b48783b1d400832e285500d50f930d69bb3b27cfe15261c40bad7b1cc7ded"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/evaluation/_name_generation.py",
+        "path_type": "hardlink",
+        "sha256": "216a1cad63635a757c1a11c9ec1adb19c58ad6ff53522933b9ba5204dcf83f1e",
+        "size_in_bytes": 9936,
+        "sha256_in_prefix": "216a1cad63635a757c1a11c9ec1adb19c58ad6ff53522933b9ba5204dcf83f1e"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/evaluation/_runner.py",
+        "path_type": "hardlink",
+        "sha256": "a4a16598ea4a5716593205afc09fd0c8100806a84fda514181bdb094bec2e35e",
+        "size_in_bytes": 89757,
+        "sha256_in_prefix": "a4a16598ea4a5716593205afc09fd0c8100806a84fda514181bdb094bec2e35e"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/evaluation/evaluator.py",
+        "path_type": "hardlink",
+        "sha256": "c54ae007ea8307474fb17d18fcad8982aa26acc90efb6156aab0f844eb1ab131",
+        "size_in_bytes": 34778,
+        "sha256_in_prefix": "c54ae007ea8307474fb17d18fcad8982aa26acc90efb6156aab0f844eb1ab131"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/evaluation/integrations/__init__.py",
+        "path_type": "hardlink",
+        "sha256": "0040dcae87abce362acf775dce06b58666e6d4ae37b0ee80d2d5cfc72c68190d",
+        "size_in_bytes": 241,
+        "sha256_in_prefix": "0040dcae87abce362acf775dce06b58666e6d4ae37b0ee80d2d5cfc72c68190d"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/evaluation/integrations/__pycache__/__init__.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "839966e8501263dbd54dc2be2a8d9bd7522370992e861d371995da88f5ee9231",
+        "size_in_bytes": 410,
+        "sha256_in_prefix": "839966e8501263dbd54dc2be2a8d9bd7522370992e861d371995da88f5ee9231"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/evaluation/integrations/__pycache__/_langchain.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "732fd4766b18e82d27a7a23d60f1eaa97872e3a6b36078c63d05857070cc0b63",
+        "size_in_bytes": 9555,
+        "sha256_in_prefix": "732fd4766b18e82d27a7a23d60f1eaa97872e3a6b36078c63d05857070cc0b63"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/evaluation/integrations/_langchain.py",
+        "path_type": "hardlink",
+        "sha256": "9b0adf94de35fe0f7ff3fafeb92ddae02bdf9f36897b898a3f923a3ce6c64c5f",
+        "size_in_bytes": 10701,
+        "sha256_in_prefix": "9b0adf94de35fe0f7ff3fafeb92ddae02bdf9f36897b898a3f923a3ce6c64c5f"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/evaluation/integrations/test.excalidraw.png",
+        "path_type": "hardlink",
+        "sha256": "bdd96d9b08b15302bbd2c81c1b6231250ce2ee1a57c7222d4c60984555578bfb",
+        "size_in_bytes": 168656,
+        "sha256_in_prefix": "bdd96d9b08b15302bbd2c81c1b6231250ce2ee1a57c7222d4c60984555578bfb"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/evaluation/llm_evaluator.py",
+        "path_type": "hardlink",
+        "sha256": "bf6f56865c16369f277a7471f6783819b5ebda950fdc20c99cfb74ddc0c9a7f9",
+        "size_in_bytes": 11844,
+        "sha256_in_prefix": "bf6f56865c16369f277a7471f6783819b5ebda950fdc20c99cfb74ddc0c9a7f9"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/evaluation/string_evaluator.py",
+        "path_type": "hardlink",
+        "sha256": "94f1baae5ceb6e4adf5b58ac655f0793965a50e3adc75c159a424b6f2dfd41df",
+        "size_in_bytes": 1668,
+        "sha256_in_prefix": "94f1baae5ceb6e4adf5b58ac655f0793965a50e3adc75c159a424b6f2dfd41df"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/middleware.py",
+        "path_type": "hardlink",
+        "sha256": "b136a5121571f7ba3fb4474443484cebc21044a3434adcd121199da24bb52711",
+        "size_in_bytes": 1598,
+        "sha256_in_prefix": "b136a5121571f7ba3fb4474443484cebc21044a3434adcd121199da24bb52711"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/py.typed",
+        "path_type": "hardlink",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_in_bytes": 0,
+        "sha256_in_prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/pytest_plugin.py",
+        "path_type": "hardlink",
+        "sha256": "110f71808c800153ada178b1ccd964792aa8e8b1fbbc0a505dcaa2919d84c88f",
+        "size_in_bytes": 12931,
+        "sha256_in_prefix": "110f71808c800153ada178b1ccd964792aa8e8b1fbbc0a505dcaa2919d84c88f"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/run_helpers.py",
+        "path_type": "hardlink",
+        "sha256": "bd1699cc4e56d91e704fc7e26478b4b11427dea8a9c133be090a692e5151d49f",
+        "size_in_bytes": 65694,
+        "sha256_in_prefix": "bd1699cc4e56d91e704fc7e26478b4b11427dea8a9c133be090a692e5151d49f"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/run_trees.py",
+        "path_type": "hardlink",
+        "sha256": "367f2439d9ab5107f383f14390537da4fd4a5ce6f233b393b8bf2686cd74b0c2",
+        "size_in_bytes": 22894,
+        "sha256_in_prefix": "367f2439d9ab5107f383f14390537da4fd4a5ce6f233b393b8bf2686cd74b0c2"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/schemas.py",
+        "path_type": "hardlink",
+        "sha256": "462196e21d59fd0eee74ebb9d451f32a30de9502171a93c9258628fcd2dc19b4",
+        "size_in_bytes": 35180,
+        "sha256_in_prefix": "462196e21d59fd0eee74ebb9d451f32a30de9502171a93c9258628fcd2dc19b4"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/testing/__init__.py",
+        "path_type": "hardlink",
+        "sha256": "8f0533f8415b2300a4418d9775ad61d456a318ebda4fbaab7d09fa48eba6d4f2",
+        "size_in_bytes": 305,
+        "sha256_in_prefix": "8f0533f8415b2300a4418d9775ad61d456a318ebda4fbaab7d09fa48eba6d4f2"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/testing/__pycache__/__init__.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "7f4acd9c4f64a28d082005f01796930cace29ee17cebe59a2cb68a64715e1a83",
+        "size_in_bytes": 410,
+        "sha256_in_prefix": "7f4acd9c4f64a28d082005f01796930cace29ee17cebe59a2cb68a64715e1a83"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/testing/__pycache__/_internal.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "54884f1abd34d44d97542b85d2545443231431ebb8c838f181edd81331a0dd41",
+        "size_in_bytes": 36662,
+        "sha256_in_prefix": "54884f1abd34d44d97542b85d2545443231431ebb8c838f181edd81331a0dd41"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/testing/_internal.py",
+        "path_type": "hardlink",
+        "sha256": "2ce07c661f95b34a48125915d834a4b16f8d0af0e4c2b9af357322a7918bad97",
+        "size_in_bytes": 43301,
+        "sha256_in_prefix": "2ce07c661f95b34a48125915d834a4b16f8d0af0e4c2b9af357322a7918bad97"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/utils.py",
+        "path_type": "hardlink",
+        "sha256": "1a7e929a414fd0d0ffe0bd35b833996c9019e81482f2e5ec1e1a1d9be0ef8642",
+        "size_in_bytes": 26469,
+        "sha256_in_prefix": "1a7e929a414fd0d0ffe0bd35b833996c9019e81482f2e5ec1e1a1d9be0ef8642"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/wrappers/__init__.py",
+        "path_type": "hardlink",
+        "sha256": "e924e00287867043c91fffbf039b23f68f816d8ac4ff4a95abc83e3d857fcec3",
+        "size_in_bytes": 339,
+        "sha256_in_prefix": "e924e00287867043c91fffbf039b23f68f816d8ac4ff4a95abc83e3d857fcec3"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/wrappers/__pycache__/__init__.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "7d5ee20379be30eea73640b37196de7f6ba86774077dc819b48edfac144662d2",
+        "size_in_bytes": 492,
+        "sha256_in_prefix": "7d5ee20379be30eea73640b37196de7f6ba86774077dc819b48edfac144662d2"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/wrappers/__pycache__/_agent_utils.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "c150ba59440a8fb0c0b913ad726463e29990019a62015ef45b940a5f9f3b279c",
+        "size_in_bytes": 6120,
+        "sha256_in_prefix": "c150ba59440a8fb0c0b913ad726463e29990019a62015ef45b940a5f9f3b279c"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/wrappers/__pycache__/_anthropic.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "24b3b19a9aad73eb4d3cc72fe4ac21162d3b82d06a0988ba7af3f4d9ce94f43e",
+        "size_in_bytes": 17154,
+        "sha256_in_prefix": "24b3b19a9aad73eb4d3cc72fe4ac21162d3b82d06a0988ba7af3f4d9ce94f43e"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/wrappers/__pycache__/_openai.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "cf3754c0160b5b80774da48ad86a5436c55f51ab05f2307c9be509f6e44233c3",
+        "size_in_bytes": 11987,
+        "sha256_in_prefix": "cf3754c0160b5b80774da48ad86a5436c55f51ab05f2307c9be509f6e44233c3"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/wrappers/__pycache__/_openai_agents.cpython-310.pyc",
+        "path_type": "hardlink",
+        "sha256": "aeb685ecaff5970d852944a4098d282799f880399ba684300a9ecec06609a09a",
+        "size_in_bytes": 9499,
+        "sha256_in_prefix": "aeb685ecaff5970d852944a4098d282799f880399ba684300a9ecec06609a09a"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/wrappers/_agent_utils.py",
+        "path_type": "hardlink",
+        "sha256": "8b2f24976626b761c2694fd2b6a85972a3501772d875785d3c13b7c675cdc665",
+        "size_in_bytes": 8719,
+        "sha256_in_prefix": "8b2f24976626b761c2694fd2b6a85972a3501772d875785d3c13b7c675cdc665"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/wrappers/_anthropic.py",
+        "path_type": "hardlink",
+        "sha256": "e8772cd296cfc40fd81ed0c76b5a82084a22712b05eb24d20945c288811e8943",
+        "size_in_bytes": 15668,
+        "sha256_in_prefix": "e8772cd296cfc40fd81ed0c76b5a82084a22712b05eb24d20945c288811e8943"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/wrappers/_openai.py",
+        "path_type": "hardlink",
+        "sha256": "dca27724aa464df0b114a8b24f6b2b8d5c42ff449117fbc3d9d23b2717a0813f",
+        "size_in_bytes": 15820,
+        "sha256_in_prefix": "dca27724aa464df0b114a8b24f6b2b8d5c42ff449117fbc3d9d23b2717a0813f"
+      },
+      {
+        "_path": "lib/python3.10/site-packages/langsmith/wrappers/_openai_agents.py",
+        "path_type": "hardlink",
+        "sha256": "23dc58b51739f4b89df1a54b31c4ad834e271271ea2dd446a0a621d78084f110",
+        "size_in_bytes": 11624,
+        "sha256_in_prefix": "23dc58b51739f4b89df1a54b31c4ad834e271271ea2dd446a0a621d78084f110"
+      }
+    ]
+  },
+  "link": {
+    "source": "/opt/miniconda3/pkgs/langsmith-0.3.39-py310hecd8cb5_0",
+    "type": 1
+  }
+}

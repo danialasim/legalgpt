@@ -1,0 +1,29 @@
+{
+  "name": "blas",
+  "version": "1.0",
+  "build": "mkl",
+  "build_number": 1,
+  "channel": "https://repo.anaconda.com/pkgs/main",
+  "subdir": "osx-64",
+  "fn": "blas-1.0-mkl.conda",
+  "md5": "cb2c87e85ac8e0ceae776d26d4214c8a",
+  "url": "https://repo.anaconda.com/pkgs/main/osx-64/blas-1.0-mkl.conda",
+  "sha256": "88255dc768d4125de9043d6e035a4999dd27233d55274ae24c7e17f81c0d7bcd",
+  "depends": [],
+  "constrains": [],
+  "license": "",
+  "timestamp": 1528121955000,
+  "size": 5747,
+  "requested_spec": "None",
+  "package_tarball_full_path": "/opt/miniconda3/pkgs/blas-1.0-mkl.conda",
+  "extracted_package_dir": "/opt/miniconda3/pkgs/blas-1.0-mkl",
+  "files": [],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": []
+  },
+  "link": {
+    "source": "/opt/miniconda3/pkgs/blas-1.0-mkl",
+    "type": 1
+  }
+}

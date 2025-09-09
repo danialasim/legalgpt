@@ -1,0 +1,38 @@
+{
+  "name": "numpy",
+  "version": "1.26.4",
+  "build": "py310h827a554_0",
+  "build_number": 0,
+  "channel": "https://repo.anaconda.com/pkgs/main",
+  "subdir": "osx-64",
+  "fn": "numpy-1.26.4-py310h827a554_0.conda",
+  "md5": "5018902557364fd194d5b5f7b11384d4",
+  "url": "https://repo.anaconda.com/pkgs/main/osx-64/numpy-1.26.4-py310h827a554_0.conda",
+  "sha256": "65ebaa5ab577a49f7152075acf7aaf082810b5961d6f203fa9ed787fbdbba5bd",
+  "depends": [
+    "mkl_fft",
+    "mkl_random",
+    "python >=3.10,<3.11.0a0",
+    "libcxx >=14.0.6",
+    "blas 1.0 mkl",
+    "mkl-service >=2.3.0,<3.0a0",
+    "mkl >=2023.1.0,<2024.0a0",
+    "numpy-base 1.26.4 py310ha186be2_0"
+  ],
+  "constrains": [],
+  "license": "BSD-3-Clause",
+  "timestamp": 1708640582000,
+  "size": 11898,
+  "requested_spec": "numpy[version='<2']",
+  "package_tarball_full_path": "/opt/miniconda3/pkgs/numpy-1.26.4-py310h827a554_0.conda",
+  "extracted_package_dir": "/opt/miniconda3/pkgs/numpy-1.26.4-py310h827a554_0",
+  "files": [],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": []
+  },
+  "link": {
+    "source": "/opt/miniconda3/pkgs/numpy-1.26.4-py310h827a554_0",
+    "type": 1
+  }
+}
